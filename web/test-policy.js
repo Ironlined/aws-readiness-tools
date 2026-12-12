@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),parse=require('./allowlist.js');
+const cidr='10.20.10.0/24',hosts='checkip.amazonaws.com\ndocs.aws.amazon.com',probe='awscli.amazonaws.com';
+const result=parse(cidr,hosts,probe);
+assert.deepEqual(JSON.parse(result.json),{workloads:[{source:cidr,mode:'observe',hosts:hosts.split('\n')}]});
+assert(!result.match);
+assert(parse(cidr,hosts+'\n'+probe,probe).match);
+assert.equal(parse(cidr,hosts+'\nDOCS.AWS.AMAZON.COM','docs.aws.amazon.com').count,2);
+assert(!parse(cidr,hosts,'aws.amazon.com').match);
+for (const ip of ['10.0.0.0/8','192.168.1.0/24','172.31.255.255/32'])assert(parse(ip,hosts,probe));
+for (const ip of ['10.0.1.0/16','0.0.0.0/0','172.32.1.0/24','10.0.0.0/7','10.0.0.0/33','10.0.0.256/32','2001:db8::/64','010.0.0.0/8'])assert.throws(()=>parse(ip,hosts,probe));
+for(const name of ['', 'a','*.example.com','127.0.0.1','a.b:443','https://x.y','a-.b','foo..bar','a.b/c','a'.repeat(64)+'.com','<script>x.x</script>'])assert.throws(()=>parse(cidr,name,probe));
+assert.throws(()=>parse(cidr,Array.from({length:5000},(_,i)=>i+'.example.org').join('\n'),probe));
+console.log('Policy and boundary tests passed');

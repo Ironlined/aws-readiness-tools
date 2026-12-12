@@ -1,0 +1,45 @@
+name: Check readiness tools
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s checks
+      - run: python3 -B -m unittest discover -s redmine
+      - run: node web/test-policy.js
+      - run: node web/test-readiness.js
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'Ironlined/aws-readiness-tools'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Verify both downloads against this tag
+        run: python3 -B verify_downloads.py
+      - name: Publish verified checks and SHA-256 sums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "AWS readiness tools $GITHUB_REF_NAME" \
+            --notes "Run the Redmine checker or the Magento, PrestaShop and Metabase checks locally with Python 3.11 or later. Each ZIP includes instructions and tests. Verify the files with SHA256SUMS. [Browser checks and Gateway policy builder](https://ironlined.dev/tools.html)." \
+            ironlined-readiness.zip ironlined-redmine-checker.zip SHA256SUMS

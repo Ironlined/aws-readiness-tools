@@ -35,5 +35,5 @@ Review the source attachment inventory against actual storage. A sampled downloa
 
 ## Next steps
 
-Keep the original intact. Check custom themes, jobs, TLS, mail and identity integrations separately. Never erase a key or plugin just to pass the checker. Rehearse on a separate host and verify a rollback plan before moving traffic. See the [migration guide](https://ironlined.dev/redmine-migration.html). Ask ironlinedsupport@gmail.com about a different source version without sending configuration values, backups or customer data.
+Keep the original intact. Check custom themes, jobs, TLS, mail and identity integrations separately. Never erase a key or plugin just to pass the checker. Rehearse on a separate host and verify a rollback plan before moving traffic. See the [migration guide](https://ironlined.dev/redmine-migration.html). Ask support@ironlined.dev about a different source version without sending configuration values, backups or customer data.
 

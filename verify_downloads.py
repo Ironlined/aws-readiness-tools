@@ -11,7 +11,7 @@ ARCHIVES = {
 }
 EXPECTED = {
     "ironlined-readiness.zip": "8f8f047a77766d6a58b95179ea9e7c4de7247c2f89c8d1b75ceb8519278ff204",
-    "ironlined-redmine-checker.zip": "d21da82d084a3a0c217d33d5e128e9c802e812a57781966918921bac6f4dde51",
+    "ironlined-redmine-checker.zip": "5a40304df7c223a6486223435e7f9028c7d93d7ea601299829553ea68834e40e",
 }
 
 def fetch(name):

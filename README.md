@@ -42,4 +42,9 @@ The web modules expose the rule logic used on [Ironlined](https://ironlined.dev/
 
 Ironlined publishes paid AWS Marketplace images. These utilities are free to run for personal and business assessments. They do not guarantee compatibility or require a purchase. Copyright 2026 Ironlined LLC. All other rights reserved.
 
-For private security reports, see [Support and security](https://ironlined.dev/support.html).
+## Contact Ironlined
+
+- For setup, compatibility or recovery help, email [support@ironlined.dev](mailto:support@ironlined.dev).
+- Report suspected vulnerabilities privately to [security@ironlined.dev](mailto:security@ironlined.dev). See our [security policy](SECURITY.md).
+- For help choosing an AMI, email [sales@ironlined.dev](mailto:sales@ironlined.dev).
+- For other questions, email [contact@ironlined.dev](mailto:contact@ironlined.dev).

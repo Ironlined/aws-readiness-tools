@@ -2,6 +2,14 @@
 
 Run local checks before moving a Bitnami Lightsail installation, recovering Metabase or changing an EC2 outbound policy. No AWS sign-in or API keys required. [Start with a guided check in your browser](https://ironlined.dev/tools.html).
 
+## Identify a Lightsail installation
+
+Use the [offline inventory](inventory/README.md) on a trusted, idle copy to identify supported Magento, PrestaShop and Redmine version markers, compare the original Magento lock and get the next manual checks. Requires Python 3.11 or newer.
+
+```sh
+python3 inventory/ironlined_lightsail.py /path/to/bitnami
+```
+
 ## Choose your check
 
 | Goal | Tool | What still needs a rehearsal |

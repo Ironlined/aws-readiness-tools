@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ironlined-lightsail"
+version = "1.0.0"
+description = "Inspect Bitnami Lightsail Magento, Redmine and PrestaShop version markers and plan a migration rehearsal offline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["lightsail", "bitnami", "magento", "redmine", "prestashop"]
+[project.urls]
+Source = "https://github.com/Ironlined/aws-readiness-tools/tree/main/inventory"
+Guide = "https://ironlined.dev/lightsail-migration.html"
+[project.scripts]
+ironlined-lightsail = "ironlined_lightsail:main"
+[tool.setuptools]
+py-modules = ["ironlined_lightsail"]

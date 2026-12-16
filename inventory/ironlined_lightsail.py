@@ -49,6 +49,11 @@ def version(app, raw):
     if app == "prestashop":
         value, = re.findall(rb"""(?m)^\s*(?:public\s+)?const\s+VERSION\s*=\s*['"](\d{1,3}\.\d{1,3}\.\d{1,3})['"]\s*;\s*$""", raw)
         return value.decode()
+    # Do not mistake a development checkout for the tested Redmine release.
+    if re.search(rb"(?m)^[ \t]*BRANCH\s*=", raw):
+        branches = re.findall(rb"""(?m)^[ \t]*BRANCH[ \t]*=[ \t]*['"]([a-z0-9.-]+)['"][ \t]*\r?$""", raw)
+        if len(re.findall(rb"(?m)^[ \t]*BRANCH\s*=", raw)) != 1 or branches != [b"stable"]:
+            raise ValueError("branch")
     parts = []
     for key in (b"MAJOR", b"MINOR", b"TINY"):
         part, = re.findall(rb"(?m)^[ \t]*"+key+rb"[ \t]*=[ \t]*(\d{1,4})[ \t]*\r?$",raw)
@@ -77,6 +82,17 @@ def inventory(folder):
             row["status"] = "manual checks required" if same else "separate migration review"
             row["next_step"] = manual if same else "Keep the original files. Review the source and upgrade path before launching."
             row["guide"] = "https://ironlined.dev/"+page+".html"
+            if app == "redmine" and detected == "6.1.6":
+                row["next_step"] = ("Review the separate 6.1.6 backup path. Confirm the Ironlined backup "
+                                    "directory, manifest and MariaDB version. Do not use the 6.0.9 exporter.")
+                row["guide"] = "https://ironlined.dev/redmine-upgrade.html"
+            elif app == "magento" and not same:
+                row["next_step"] = ("Keep your original composer.lock and installed patches. Do not downgrade "
+                                    "to p3 or replace the lock. Plan a separate migration before launching.")
+                row["guide"] = "https://ironlined.dev/lightsail-magento-options.html"
+            elif app == "prestashop" and not same:
+                row["next_step"] = ("The bundled upgrade uses a 9.1.1 source manifest. Keep your original "
+                                    "backup and rehearse a separate upgrade on an isolated copy.")
             results.append(row)
     if not results:
         raise ValueError("no recognized markers")

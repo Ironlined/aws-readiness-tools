@@ -1,0 +1,54 @@
+name: Publish Lightsail inventory
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact inventory package version to release
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.repository == 'Ironlined/aws-readiness-tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Test, build and check the installed command
+        env:
+          EXPECTED: ${{ inputs.version }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/build-env"
+          source "$RUNNER_TEMP/build-env/bin/activate"
+          python -c 'import os,tomllib,sys; sys.exit(tomllib.load(open("inventory/pyproject.toml","rb"))["project"]["version"] != os.environ["EXPECTED"])'
+          python -B -m unittest discover -s inventory
+          python -m pip install build twine
+          python -m build --outdir dist inventory
+          python -m twine check --strict dist/*
+          python -m pip install --no-deps --no-index dist/*.whl
+          ironlined-lightsail --help
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lightsail-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: lightsail-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

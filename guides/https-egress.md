@@ -30,6 +30,8 @@ terraform plan
 
 Initialization downloads the [policy module](https://registry.terraform.io/modules/Ironlined/https-egress/aws/1.0.0). Expect the output named `policy_json`, two disjoint workload ranges, the same hosts for both and mode `observe`. There should be no managed resource changes. Keep the plan private. Stop if your directory contains other infrastructure.
 
+[Test a redirect in Terraform](https://ironlined.dev/terraform-https-allowlist.html) or [compare one and two zones](https://ironlined.dev/aws-network-firewall-vs-ec2.html) before running a paid test.
+
 ## Prove enforcement separately
 
 Ironlined sells an AWS Marketplace gateway. Our [optional isolated evaluation](https://ironlined.dev/gateway-quickstart.html#launch) uses its own fixed policy, a new VPC, a gateway and a test client. AWS charges apply even during a software trial. It does not import your local Terraform file.

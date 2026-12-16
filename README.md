@@ -8,6 +8,8 @@ Run local checks before moving a Bitnami Lightsail installation, recovering Meta
 - [Rehearse a Lightsail recovery for Magento, PrestaShop or Redmine](guides/lightsail-recovery.md). Compare the files on two copies without printing customer filenames.
 - [Test a Metabase dashboard after a restore](guides/metabase-restore.md). Check both results and restricted access.
 
+[Compare local Redmine 6 files with upstream](guides/lightsail-recovery.md#compare-a-redmine-6-installation-with-upstream-files) before choosing a recovery path. The check runs offline and reports differences by group.
+
 ## Identify a Lightsail installation
 
 Use the [offline inventory](inventory/README.md) on a trusted, idle copy to identify supported Magento, PrestaShop and Redmine version markers, compare the original Magento lock and get the next manual checks. Requires Python 3.11 or newer.

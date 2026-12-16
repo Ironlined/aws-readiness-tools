@@ -44,6 +44,20 @@ Open an attachment through Redmine as an authorized member. With a separate nonm
 
 Ironlined tested the stock Lightsail 6.0.9 export. A 6.1.6 Ironlined backup with a compatible manifest is a [separate workflow](https://ironlined.dev/redmine-upgrade.html). For 6.0.13 and 6.1.7, rehearse separately. Do not relabel a backup.
 
+### Compare a Redmine 6 installation with upstream files
+
+Run [redmine_source_check.py](redmine_source_check.py) on a trusted, idle copy of the application directory with Python 3.11 or newer. Use the release you actually found. Do not change a version marker to pass a check.
+
+```sh
+python3 guides/redmine_source_check.py /path/to/redmine 6.0.13
+```
+
+The script reads local Ruby files under `app/models` and `db/migrate` and reports only whether each group matches. Exit 0 means both match, 1 means differences and 2 means the comparison could not run. Inspect differences privately. Distribution patches, file names and line endings can all affect the result.
+
+The reference digests come from [upstream Redmine](https://www.redmine.org/projects/redmine/wiki/Download) release archives for 6.0.9, 6.0.13 and 6.1.7. In each group, sort pairs of app-relative POSIX path and lowercase file SHA-256, encode as compact ASCII JSON arrays without spaces or a trailing newline, then compute SHA-256. All 317 migration files matched between 6.0.9 and 6.0.13. Nine model files differed, including membership, journal and project logic.
+
+A match cannot verify database state, attachments, plugins or deployment security. Only stock 6.0.9 is on the tested Lightsail import path. For other versions keep your source and rehearse separately. [See the upgrade decision guide](https://ironlined.dev/redmine-upgrade.html).
+
 ## Decide whether to cut over
 
 Write down the last recoverable transaction and the time to restore. If the replacement cannot reproduce the data, permissions or checkout, keep traffic on the original. If the new system already took writes, reconcile those writes before switching back.

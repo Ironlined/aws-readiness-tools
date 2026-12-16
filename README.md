@@ -2,6 +2,12 @@
 
 Run local checks before moving a Bitnami Lightsail installation, recovering Metabase or changing an EC2 outbound policy. No AWS sign-in or API keys required. [Start with a guided check in your browser](https://ironlined.dev/tools.html).
 
+## Practical walkthroughs
+
+- [Check an HTTPS allowlist locally and preview it with Terraform](guides/https-egress.md). [Try the AWS egress assessment](https://ironlined.dev/aws-egress-assessment.html).
+- [Rehearse a Lightsail recovery for Magento, PrestaShop or Redmine](guides/lightsail-recovery.md). Compare the files on two copies without printing customer filenames.
+- [Test a Metabase dashboard after a restore](guides/metabase-restore.md). Check both results and restricted access.
+
 ## Identify a Lightsail installation
 
 Use the [offline inventory](inventory/README.md) on a trusted, idle copy to identify supported Magento, PrestaShop and Redmine version markers, compare the original Magento lock and get the next manual checks. Requires Python 3.11 or newer.

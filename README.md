@@ -6,6 +6,7 @@ Run local checks before moving a Bitnami Lightsail installation, recovering Meta
 
 The Python utilities and walkthroughs in this section are available under the [MIT license](guides/LICENSE).
 
+- [Analyze a Terraform plan for NAT charges, gateway endpoints and broad outbound rules](guides/egress-plan.md). Includes a plan-only AWS example.
 - [Check an HTTPS allowlist locally and preview it with Terraform](guides/https-egress.md). [Try the AWS egress assessment](https://ironlined.dev/aws-egress-assessment.html).
 - [Rehearse a Lightsail recovery for Magento, PrestaShop or Redmine](guides/lightsail-recovery.md). Compare the files on two copies without printing customer filenames.
 - [Test a Metabase dashboard after a restore](guides/metabase-restore.md). Check both results and restricted access.

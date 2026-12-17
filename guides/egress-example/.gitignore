@@ -1,0 +1,6 @@
+.terraform/
+*.plan
+*.json
+*.tfstate*
+.terraform.lock.hcl
+crash.log

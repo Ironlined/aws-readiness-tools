@@ -4,6 +4,8 @@ Run local checks before moving a Bitnami Lightsail installation, recovering Meta
 
 ## Practical walkthroughs
 
+The Python utilities and walkthroughs in this section are available under the [MIT license](guides/LICENSE).
+
 - [Check an HTTPS allowlist locally and preview it with Terraform](guides/https-egress.md). [Try the AWS egress assessment](https://ironlined.dev/aws-egress-assessment.html).
 - [Rehearse a Lightsail recovery for Magento, PrestaShop or Redmine](guides/lightsail-recovery.md). Compare the files on two copies without printing customer filenames.
 - [Test a Metabase dashboard after a restore](guides/metabase-restore.md). Check both results and restricted access.
@@ -62,5 +64,5 @@ Ironlined publishes paid AWS Marketplace images. These utilities are free to run
 
 - For setup, compatibility or recovery help, email [support@ironlined.dev](mailto:support@ironlined.dev).
 - Report suspected vulnerabilities privately to [security@ironlined.dev](mailto:security@ironlined.dev). See our [security policy](SECURITY.md).
-- For help choosing an AMI, email [sales@ironlined.dev](mailto:sales@ironlined.dev).
+- [Ask for a free deployment assessment](https://ironlined.dev/evaluation.html) or email [sales@ironlined.dev](mailto:sales@ironlined.dev).
 - For other questions, email [contact@ironlined.dev](mailto:contact@ironlined.dev).

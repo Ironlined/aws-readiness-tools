@@ -46,6 +46,8 @@ Ironlined tested the stock Lightsail 6.0.9 export. A 6.1.6 Ironlined backup with
 
 ### Compare a Redmine 6 installation with upstream files
 
+[MIT license](LICENSE) · [Redmine upgrade paths](https://ironlined.dev/redmine-upgrade.html)
+
 Run [redmine_source_check.py](redmine_source_check.py) on a trusted, idle copy of the application directory with Python 3.11 or newer. Use the release you actually found. Do not change a version marker to pass a check.
 
 ```sh

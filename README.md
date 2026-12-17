@@ -17,9 +17,14 @@ The Python utilities and walkthroughs in this section are available under the [M
 
 Use the [offline inventory](inventory/README.md) on a trusted, idle copy to identify supported Magento, PrestaShop and Redmine version markers, compare the original Magento lock and get the next manual checks. Requires Python 3.11 or newer.
 
+Install [ironlined-lightsail from PyPI](https://pypi.org/project/ironlined-lightsail/) in a virtual environment, then replace the example path with your local copy.
+
 ```sh
-python3 inventory/ironlined_lightsail.py /path/to/bitnami
+python -m pip install ironlined-lightsail==1.0.0
+ironlined-lightsail /path/to/bitnami
 ```
+
+To run from a checkout without installing anything, use `python3 inventory/ironlined_lightsail.py /path/to/bitnami`. A version match still requires manual checks before migration.
 
 ## Choose your check
 

@@ -2,6 +2,10 @@
 
 Check whether a planned AWS network has broad outbound rules, whether EC2 instances reference them and which gateway endpoints are visible. Estimate the processing charge you could avoid by moving eligible traffic off a zonal NAT gateway. Python 3.11+, standard library, [MIT](LICENSE). The analyzer runs locally without credentials or network access.
 
+## Get the analyzer
+
+Download the [source ZIP that includes OpenTofu support](https://github.com/Ironlined/aws-readiness-tools/archive/34317850d1070872dcf9a54418c03106449a645c.zip). Extract it and open a terminal in the extracted `aws-readiness-tools-34317850d1070872dcf9a54418c03106449a645c` folder. Run the commands below from that folder. With Python 3.11 or newer, you can run the analyzer directly. The v1.0.1 release downloads predate the analyzer.
+
 ## Check a saved plan
 
 Run from the repository root in a trusted workspace. Use a Terraform or OpenTofu binary and providers you trust. JSON output can contain secrets. Keep the plan private and pipe it directly to Python. Never paste the plan into an issue, chat, CI log or website. [Terraform](https://developer.hashicorp.com/terraform/cli/commands/show) and [OpenTofu](https://opentofu.org/docs/cli/commands/show/) document this behavior.

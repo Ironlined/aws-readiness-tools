@@ -45,6 +45,17 @@ class EgressTests(unittest.TestCase):
         self.assertEqual((c["broad_rules"], c["all_protocol_rules"], c["ec2_with_all_protocol_rule"]), (3, 2, 1))
         self.assertNotIn("private-name", json.dumps(analyze(p)))
 
+    def test_aws_provider_addresses(self):
+        rule = row("vpc_security_group_egress_rule", ip_protocol="-1", cidr_ipv4="0.0.0.0/0")
+        opentofu = dict(rule, provider_name="registry.opentofu.org/hashicorp/aws")
+        other_registry = dict(rule, provider_name="registry.example.org/hashicorp/aws")
+        other_namespace = dict(rule, provider_name="registry.opentofu.org/example/aws")
+
+        expected = analyze(plan(rule))
+        self.assertEqual(expected["counts"]["all_protocol_rules"], 1)
+        self.assertEqual(analyze(plan(opentofu, other_registry, other_namespace,
+                                      dict(opentofu, mode="data"))), expected)
+
     def test_routes(self):
         p = plan(row("route", nat_gateway_id="nat-a", destination_cidr_block="0.0.0.0/0"),
                  row("route_table", route=[dict(gateway_id="igw-test", ipv6_cidr_block="::/0")]),

@@ -1,16 +1,18 @@
-# AWS egress review for Terraform plans
+# AWS egress review for Terraform and OpenTofu plans
 
 Check whether a planned AWS network has broad outbound rules, whether EC2 instances reference them and which gateway endpoints are visible. Estimate the processing charge you could avoid by moving eligible traffic off a zonal NAT gateway. Python 3.11+, standard library, [MIT](LICENSE). The analyzer runs locally without credentials or network access.
 
 ## Check a saved plan
 
-Run from the repository root in a trusted workspace. Use a Terraform binary and providers you trust. [Terraform JSON can contain secrets](https://developer.hashicorp.com/terraform/cli/commands/show). Keep the plan private. Pipe it directly to Python. Never paste the plan into an issue, chat, CI log or website.
+Run from the repository root in a trusted workspace. Use a Terraform or OpenTofu binary and providers you trust. JSON output can contain secrets. Keep the plan private and pipe it directly to Python. Never paste the plan into an issue, chat, CI log or website. [Terraform](https://developer.hashicorp.com/terraform/cli/commands/show) and [OpenTofu](https://opentofu.org/docs/cli/commands/show/) document this behavior.
 
 ```sh
 terraform show -json /private/path/to/saved.plan | python3 guides/egress_plan.py
 ```
 
-On Windows use PowerShell 7.4 or newer with `python` in place of `python3`. The analyzer accepts up to 32 MiB of [Terraform plan JSON](https://developer.hashicorp.com/terraform/internals/json-format) with format version 1.x. A state file or a text diff will fail. A successful run prints JSON even if it finds broad rules. It never applies a change.
+For an OpenTofu plan, run `tofu show -json` in place of `terraform show -json`.
+
+On Windows use PowerShell 7.4 or newer with `python` in place of `python3`. The analyzer accepts up to 32 MiB of plan JSON with format version 1.x. It counts managed resources from `registry.terraform.io/hashicorp/aws` and `registry.opentofu.org/hashicorp/aws`. A state file or a text diff will fail. A successful run prints JSON even if it finds broad rules. It never applies a change.
 
 ## Reproduce a comparison
 

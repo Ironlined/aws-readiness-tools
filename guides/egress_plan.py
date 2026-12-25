@@ -1,4 +1,4 @@
-"""Read a Terraform JSON plan locally. No provider calls or third-party libraries."""
+"""Read Terraform and OpenTofu JSON plans locally without provider calls."""
 import argparse
 import json
 import sys
@@ -7,6 +7,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 LIMIT = 32 * 1024 * 1024
 AWS = "registry.terraform.io/hashicorp/aws"
+AWS_PROVIDERS = (AWS, "registry.opentofu.org/hashicorp/aws")
 
 
 def resources(root):
@@ -14,7 +15,7 @@ def resources(root):
     while stack:
         module = stack.pop()
         for entry in module.get("resources", []):
-            if entry["mode"] == "managed" and entry["provider_name"] == AWS:
+            if entry["mode"] == "managed" and entry["provider_name"] in AWS_PROVIDERS:
                 yield entry
         stack.extend(reversed(module.get("child_modules", [])))
 
